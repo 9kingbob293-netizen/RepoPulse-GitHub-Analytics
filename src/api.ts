@@ -6,8 +6,8 @@ async function request<T>(path:string):Promise<T>{
  if(!response.ok) throw new Error(`GitHub returned ${response.status}. Check your search and try again.`);
  return response.json() as Promise<T>;
 }
-export function searchRepositories(query:string):Promise<SearchResponse>{
- const params=new URLSearchParams({q:query,sort:"stars",order:"desc",per_page:"12"});
+export function searchRepositories(query:string,page=1):Promise<SearchResponse>{
+ const params=new URLSearchParams({q:query,sort:"stars",order:"desc",per_page:"12",page:String(page)});
  return request<SearchResponse>(`/search/repositories?${params}`);
 }
 export function getRepository(fullName:string):Promise<Repository>{return request<Repository>(`/repos/${fullName}`);}
